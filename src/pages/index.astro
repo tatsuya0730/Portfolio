@@ -1,0 +1,175 @@
+---
+import '../styles/global.css';
+import { topics } from '../data/topics';
+import { experiences } from '../data/experiences';
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const publicUrl = (path: string) => `${baseUrl}${path.replace(/^\/+/, '')}`;
+---
+
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f1ea" />
+    <title>川口達也 | Game Programmer Portfolio</title>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="メインナビゲーション">
+        <a class="brand" href="#home" aria-label="トップへ戻る">
+          <strong>川口達也 / Portfolio</strong>
+        </a>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#works">Works</a>
+          <a href="#research">Research</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <p class="eyebrow">01 / Home</p>
+        <h1 id="hero-title">川口達也</h1>
+        <p class="intro">北陸先端科学技術大学院大学（JAIST）修士課程<br />志望職種：ゲームプログラマー</p>
+      </section>
+
+      <section class="content-section" id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / About</p>
+            <h2 id="about-title">自己紹介</h2>
+          </div>
+        </div>
+        <p class="about-copy">北陸先端科学技術大学院大学（JAIST）修士1年の川口達也です。<br />
+          大学院では、RPGの戦闘をドラマチックに盛り上げるメタAIの研究をしています。<br />
+          ゲーム開発については、特に物理エンジンに興味があります。</p>
+      </section>
+
+      <section class="content-section" id="works" aria-labelledby="works-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / Works</p>
+            <h2 id="works-title">個人・チーム制作</h2>
+          </div>
+        </div>
+        <div class="topics">
+          {topics.map(topic => (
+            topic.title === 'TrapickJam' && (
+              <article class:list={['topic', { 'has-image': 'images' in topic && topic.images.length > 0 }]}>
+              <div class="topic-copy">
+                <time>{topic.date}</time>
+                <h3>{topic.title}</h3>
+                {topic.description && (
+                  <p>
+                    {topic.description.split('\n').map((line, index, lines) => (
+                      <>
+                        {line}
+                        {index < lines.length - 1 && <br />}
+                      </>
+                    ))}
+                  </p>
+                )}
+                {'responsibilities' in topic && topic.responsibilities.length > 0 && (
+                  <div class="responsibilities">
+                    <span>担当箇所</span>
+                    <ul>
+                      {topic.responsibilities.map(item => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {topic.link && (
+                  <a class="topic-link" href={topic.link} target="_blank" rel="noopener noreferrer">
+                    {topic.linkLabel ?? '詳細を見る'} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+              {'images' in topic && topic.images.length > 0 && (
+                <div class="topic-images">
+                  {topic.images.map(image => (
+                    <img src={publicUrl(image.src)} alt={image.alt} loading="lazy" />
+                  ))}
+                </div>
+              )}
+              </article>
+            )
+          ))}
+        </div>
+      </section>
+
+      <section class="content-section" id="research" aria-labelledby="research-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">04 / Research</p>
+            <h2 id="research-title">研究</h2>
+          </div>
+        </div>
+        <div class="research-grid">
+          {topics.filter(topic => topic.title === '修士研究' || topic.title === '学部研究').map(topic => (
+            <article class="research-card">
+              <time>{topic.date}</time>
+              <h3>{topic.title}</h3>
+              <p>{topic.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="content-section" id="skills" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">05 / Skills</p>
+            <h2 id="skills-title">使用技術</h2>
+          </div>
+        </div>
+        <div class="skills">
+          {['C++', 'C#', 'Unity', 'Python', 'Fortran', 'Git', 'Linux', 'Blender'].map(skill => (
+            <span>{skill}</span>
+          ))}
+        </div>
+      </section>
+
+      <section class="content-section" id="experience" aria-labelledby="experience-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">06 / BackGround</p>
+            <h2 id="experience-title">経歴</h2>
+          </div>
+        </div>
+        <ol class="timeline">
+          {experiences.map(experience => (
+            <li>
+              <time>{experience.date}</time>
+              <div>
+                <h3>{experience.title}</h3>
+                {experience.description && <p>{experience.description}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div>
+        <p class="eyebrow">07 / Contact</p>
+        <h2>お問い合わせ</h2>
+      </div>
+      <div class="contact-links">
+        <a href="https://github.com/tatsuya0730" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="mailto:s2510414@jaist.ac.jp">s2510414@jaist.ac.jp ↗</a>
+        <a href="mailto:tatsuyaosakauniv@gmail.com">tatsuyaosakauniv@gmail.com ↗</a>
+      </div>
+      <small>© 2026 Tatsuya Kawaguchi</small>
+    </footer>
+  </body>
+</html>
